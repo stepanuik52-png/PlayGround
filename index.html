@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#18251b" />
+  <title>WOODEN WAR — Summer Skirmish</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game" aria-label="WOODEN WAR first-person game">
+    <canvas id="view"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✳</span><div><b>WOODEN WAR</b><small>SUMMER SKIRMISH · FIELD 01</small></div></div>
+      <div class="match"><span class="live-dot"></span><span id="match-clock">08:00</span><span class="match-label">MATCH LIVE</span></div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♪</button>
+    </header>
+    <section class="scoreboard" aria-label="Score">
+      <div class="team-score blue-score"><span class="team-dot"></span><span>THE PINES</span><strong id="blue-score">00</strong></div>
+      <div class="score-divider">—</div>
+      <div class="team-score red-score"><strong id="red-score">00</strong><span>THE CEDARS</span><span class="team-dot"></span></div>
+    </section>
+    <div class="objective"><span class="objective-icon">⌖</span><div><b>THE FORT</b><small id="objective-state">CONTESTED · HOLD THE CLEARING</small></div></div>
+    <div class="center-message" id="toast"></div>
+    <div class="hit-marker" id="hit-marker">×</div>
+    <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <aside class="left-hud"><div class="status-card"><span class="status-icon">✚</span><div class="meter-label"><small>VITALS</small><b id="health-value">100</b></div><div class="meter"><i id="health-bar"></i></div></div><div class="status-card stamina-card"><span class="status-icon">↗</span><div class="meter-label"><small>STAMINA</small><b id="stamina-value">100</b></div><div class="meter stamina-meter"><i id="stamina-bar"></i></div></div></aside>
+    <aside class="right-hud"><div class="weapon-label"><small>HANDMADE · MARK II</small><b>THE BRANCH BUSTER</b></div><div class="ammo"><strong id="ammo-value">06</strong><span>/ 24</span><div class="ammo-caption">WOODEN DARTS <i>▰▰▰▰▰▰</i></div></div></aside>
+    <div class="compass"><span>N</span><i></i><span id="heading">000°</span><span class="compass-location">PINE RIDGE · 3:42 PM</span></div>
+    <div id="desktop-hint" class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE <kbd>SHIFT</kbd> RUN <kbd>CLICK</kbd> FIRE <kbd>R</kbd> RELOAD <kbd>ESC</kbd> PAUSE</div>
+    <div id="touch-controls" class="touch-controls"><div class="stick-zone" id="stick-zone"><div class="stick-base"><div id="stick-knob"></div></div></div><div class="touch-actions"><button id="touch-reload">↻</button><button id="touch-fire">FIRE</button><button id="touch-sprint">RUN</button></div><div id="look-zone"></div></div>
+    <section class="overlay" id="start-screen">
+      <div class="overlay-card intro-card"><div class="eyebrow"><span></span> PINE RIDGE · LATE SUMMER</div><h1>THE WOODS<br><em>ARE OURS.</em></h1><p>Two forts. One sun-dappled clearing. Settle the score with sticks, string, and a pocketful of wooden darts.</p><div class="briefing"><div><small>YOUR SQUAD</small><b>THE PINES <i>· BLUE</i></b></div><div><small>OBJECTIVE</small><b>HOLD THE FORT</b></div><div><small>FIELD NOTES</small><b>3 ALLIES · 4 RIVALS</b></div></div><button id="start-button" class="primary-button">ENTER THE WOODS <span>→</span></button><div class="microcopy">A friendly neighborhood skirmish · No one gets hurt</div></div>
+      <div class="intro-stamp"><span>EST.</span><b>’98</b><small>THE SUMMER<br>WE BUILT IT</small></div>
+    </section>
+    <section class="overlay hidden" id="pause-screen"><div class="overlay-card pause-card"><div class="eyebrow"><span></span> TIME OUT</div><h2>TAKE A BREATHER.</h2><p>The wind's still in the pines. Your crew is holding the fort.</p><button id="resume-button" class="primary-button">BACK TO THE CLEARING <span>→</span></button><div class="pause-controls">WASD move <b>·</b> mouse aim <b>·</b> click fire <b>·</b> R reload</div></div></section>
+    <section class="overlay hidden" id="end-screen"><div class="overlay-card pause-card"><div class="eyebrow"><span></span> SKIRMISH OVER</div><h2 id="end-title">NICE WORK, PINE.</h2><p id="end-copy">The clearing belongs to your crew.</p><button id="again-button" class="primary-button">PLAY AGAIN <span>↻</span></button></div></section>
+    <div class="loading" id="loading"><span class="loading-mark">✳</span><b>SETTING THE SCENE</b><i></i></div>
+  </main>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
